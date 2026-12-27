@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پارسی‌گو — تاریخچه گفتار</title>
+<title>ترنم — تاریخچه گفتار</title>
 <style>
 @font-face{
   font-family:"Vazirmatn";
@@ -149,9 +149,9 @@ a{color:inherit;text-decoration:none}
 <body>
 <header class="topbar">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="پارسی‌گو، استودیوی گفتار">
+    <a class="brand" href="/" aria-label="ترنم، استودیوی گفتار">
       <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5h2l2-6 3 12 3-16 3 16 2-6h3"/></svg></span>
-      <span class="brand-copy"><strong>پارسی‌گو</strong><small>audio studio</small></span>
+      <span class="brand-copy"><strong>ترنم</strong><small>TARANOM STUDIO</small></span>
     </a>
     <nav class="main-nav" aria-label="ناوبری اصلی">
       <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><span>استودیو</span></a>
@@ -174,14 +174,14 @@ a{color:inherit;text-decoration:none}
   <section class="empty-state" id="empty">
     <div><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z"/><path d="M8 12h8M12 8v8"/></svg></div><strong>هنوز گفتاری ذخیره نشده</strong><p>اولین متن را در استودیو بنویسید تا خروجی اینجا نمایش داده شود.</p><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>رفتن به استودیو</a></div>
   </section>
-  <footer>پارسی‌گو · خروجی‌ها فقط تا زمان اجرای سرور در دسترس هستند</footer>
+  <footer>ترنم · خروجی‌ها فقط تا زمان اجرای سرور در دسترس هستند</footer>
 </main>
 
 <div class="player" id="player" aria-hidden="true" aria-label="پخش‌کننده گفتار">
   <div class="player-inner">
     <div class="player-info"><span class="player-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-6 3 12 3-16 3 16 2-6h3"/></svg></span><span class="player-copy"><strong id="playerTitle">پخش گفتار</strong><small id="playerMeta">آماده پخش</small></span></div>
     <div class="player-main"><button class="play-button" id="play" type="button" aria-label="پخش"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg id="pauseIcon" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><input class="seek" id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="موقعیت پخش"><span class="time" id="time">۰:۰۰ / ۰:۰۰</span></div>
-    <a class="download" id="download" href="#" download="parsigo.wav"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 21h16"/></svg><span>دانلود WAV</span></a>
+    <a class="download" id="download" href="#" download="taranom.wav"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 21h16"/></svg><span>دانلود WAV</span></a>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -270,7 +270,7 @@ function render() {
     const download = document.createElement("a");
     download.className = "icon-button";
     download.href = "/api/audio/" + encodeURIComponent(item.id);
-    download.download = "parsigo.wav";
+    download.download = "taranom.wav";
     download.setAttribute("aria-label", "دانلود گفتار");
     download.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 21h16"/></svg>';
     const remove = document.createElement("button");

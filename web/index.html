@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پارسی‌گو — استودیوی گفتار فارسی</title>
+<title>ترنم — استودیوی گفتار فارسی</title>
 <style>
 @font-face{
   font-family:"Vazirmatn";
@@ -527,18 +527,58 @@ footer b{color:var(--muted);font-weight:600}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Taranom — clean modern studio (audio.z.ai-inspired layout) */
+:root{--bg:#f6f7fb;--surface:#ffffff;--surface-2:#f1f3f9;--border:#e4e7f0;--text:#171a26;--muted:#5b6178;--faint:#9aa1b5;--accent:#6c5ce7;--accent-2:#00b8a9;--on-accent:#fff;--grad:linear-gradient(90deg,#6c5ce7,#00b8a9);--radius:24px;--radius-s:16px;--shadow:0 24px 60px rgba(23,26,38,.08);--surface-glass:rgba(255,255,255,.92);--surface-raised:#fff;--border-soft:rgba(228,231,240,.9);--border-strong:rgba(108,92,231,.45)}
+body{background:radial-gradient(circle at 85% 0%,rgba(108,92,231,.10),transparent 32rem),radial-gradient(circle at 5% 90%,rgba(0,184,169,.08),transparent 30rem),var(--bg)}
+body:before{opacity:.35;background-image:linear-gradient(rgba(108,92,231,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(108,92,231,.05) 1px,transparent 1px)}
+.topbar{background:rgba(246,247,251,.82);border-bottom:1px solid var(--border-soft)}
+.brand-mark{border-radius:14px;box-shadow:0 10px 24px rgba(108,92,231,.28)}
+.brand-copy strong{font-size:19px;font-weight:900}
+.hero h1{font-size:clamp(30px,3.6vw,42px);font-weight:900}
+.studio-card{border:1px solid var(--border);box-shadow:var(--shadow);backdrop-filter:none}
+.step-index{border:0;color:#fff;background:var(--grad);border-radius:10px}
+.heading-tag{border-radius:99px;background:var(--surface-2)}
+.editor-field{border:1.5px solid var(--border);border-radius:18px;padding:14px 18px 6px;background:#fbfbfe;transition:border-color .18s,box-shadow .18s}
+.editor-field:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(108,92,231,.12)}
+.chip,.pchip{border-radius:99px;background:#fff}
+.chip:hover{background:rgba(108,92,231,.06)}
+.primary-action{border-radius:99px;box-shadow:0 12px 28px rgba(108,92,231,.30);font-size:14px;padding:12px 26px}
+.voice-select,.upload-zone,.disclosure,.mode-switch-row{border-radius:16px;background:#fbfbfe}
+.voice-avatar,.vcard-icon{border:0;color:#fff;background:var(--grad)}
+.voice-menu{border-radius:18px;box-shadow:0 24px 50px rgba(23,26,38,.14)}
+.vcard{border-radius:14px}.vcard.sel{background:rgba(108,92,231,.08);border-color:rgba(108,92,231,.3)}
+.voice-tag{color:var(--accent);border-color:rgba(108,92,231,.25)}
+input[type=range]{background:linear-gradient(90deg,var(--accent) 0 var(--range-progress,35%),var(--border) var(--range-progress,35%) 100%)}
+input[type=range]::-webkit-slider-thumb{border-color:var(--accent);background:#fff;box-shadow:0 2px 8px rgba(108,92,231,.35)}
+.engine-note{border-radius:16px;background:rgba(0,184,169,.06);border-color:rgba(0,184,169,.18);color:var(--muted)}
+.transport{background:rgba(255,255,255,.96);border-top:1px solid var(--border);box-shadow:0 -18px 44px rgba(23,26,38,.10)}
+.timeline canvas{background:#eceef6}
+.toast{background:#171a26;color:#fff;border:0}
+.phoneme-modal{border-radius:24px}
+.nav-link.active{color:var(--accent);border-color:rgba(108,92,231,.25);background:rgba(108,92,231,.08)}
+
+/* Polish: emil-design-eng + apple-design + impeccable + ui-taste + frontend-design */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+.primary-action,.chip,.pchip,.nav-link,.voice-select,.vcard,.disclosure,.play,.download-button{transition:transform 160ms var(--ease-out),background-color 160ms var(--ease-out),border-color 160ms var(--ease-out),color 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
+.primary-action:active:not(:disabled),.chip:active,.play:active,.download-button:active{transform:scale(.97)}
+.voice-menu{transform-origin:top center;animation:menu-in 180ms var(--ease-out)}
+@keyframes menu-in{from{opacity:0;transform:scale(.97) translateY(-4px)}to{opacity:1;transform:none}}
+.transport{transition:transform 320ms var(--ease-out),visibility 320ms}
+::selection{background:rgba(108,92,231,.22)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="header-inner">
-    <a class="brand" href="#studio" aria-label="پارسی‌گو، استودیوی گفتار">
+    <a class="brand" href="#studio" aria-label="ترنم، استودیوی گفتار">
       <span class="brand-mark">
         <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 13.5h2l2-6 3 12 3-16 3 16 2-6h3"/>
         </svg>
       </span>
-      <span class="brand-copy"><strong>پارسی‌گو</strong><small>audio studio</small></span>
+      <span class="brand-copy"><strong>ترنم</strong><small>TARANOM STUDIO</small></span>
     </a>
     <nav class="main-nav" aria-label="ناوبری اصلی">
       <button class="nav-link active" type="button" data-scroll="studio">
@@ -1228,7 +1268,7 @@ $("dl").addEventListener("click", () => {
   if (!curId) return;
   const link = document.createElement("a");
   link.href = "/api/audio/" + encodeURIComponent(curId);
-  link.download = "parsigo.wav";
+  link.download = "taranom.wav";
   link.click();
 });
 
