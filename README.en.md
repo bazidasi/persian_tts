@@ -2,20 +2,13 @@
 
 <img src="web/logo.png" width="128" alt="Taranom logo">
 
-<h1 align="center">ParSiGo (Persian Text-to-Speech)</h1>
+<h1 align="center">Taranom (Persian Text-to-Speech)</h1>
 
 <p align="center"><b>pocket-tts-farsi-v2 — ONNX version setup</b></p>
 
 **Persian** | [English](README.en.md)
 
-<a href="docs/demo.mp4"><img src="docs/demo-poster.jpg" width="640" alt="ParSiGo video demo — picking a reference voice, typing text and synthesising speech in the web app"></a>
-
-https://github.com/user-attachments/assets/dfc735c3-65fb-473a-a437-747efd8ede20
-
-🎬 **70-second video demo (with audio)** — picking a reference voice,
-synthesising a sample sentence, uploading a 5-second voice clip and cloning it onto a long paragraph.
-(downloadable copy in the repo: [docs/demo.mp4](docs/demo.mp4) — poster:
-[docs/demo-poster.jpg](docs/demo-poster.jpg))
+<img src="docs/taranom-studio.png" width="900" alt="Taranom minimal black-and-white UI — text editor and voice settings">
 
 </div>
 
@@ -29,7 +22,7 @@ input (automatic G2P + manual editing), runs pocket-tts-farsi-v2 (6-layer
 FlowLM) on pure ONNX (no torch) at ~0.9× RTF, and has a reference torch path
 (`scripts/tts.py`) for development and validation.
 
-Web demo: `./env/Scripts/python.exe scripts/server.py` → http://127.0.0.1:8000
+Taranom UI: `./env/Scripts/python.exe scripts/server.py` → http://127.0.0.1:8000
 (host/port overridable via the `PARSIGO_HOST`/`PARSIGO_PORT` environment variables)
 
 - 🎧 **Audio sample (no install needed):** [Online demo](https://nimaone-persian-tts-onnx.static.hf.space) — listen to three built-in voices online.
@@ -107,18 +100,18 @@ persian_tts/
 │   └── onnx/          Integrated ONNX package (~480MB): graphs + manifest.json + tokenizer_ph.model + normalize_fa.py
 ├── voices/            Reference voices (≤ 5 seconds)
 ├── output/            Generated WAV files (not in git)
-├── uploads/            Uploaded voices via demo (not in git)
+├── uploads/            Uploaded voices via Taranom (not in git)
 ├── docs/              Technical docs: ONNX feasibility and optimizations
 ├── scripts/
 │   ├── persian_tts.py Pipeline torch module (load_g2p, phonemise, synthesize)
 │   ├── tts.py         torch path CLI
 │   ├── tts_onnx.py    ONNX path engine and CLI (no torch)
 │   ├── g2p_onnx.py    Pure ONNX G2P (standalone usable)
-│   ├── server.py      Web demo server (FastAPI) + API
+│   ├── server.py      Taranom server (FastAPI) + API
 │   ├── export_unified.py Unified package builder for model/onnx/ (one-time, with torch)
 │   ├── test_tts_onnx.py ONNX engine validation and benchmark vs torch
 │   └── onnx_dev/      ONNX development scripts (spike/parity; historical)
-├── web/index.html     Persian RTL web demo UI
+├── web/index.html     Persian RTL Taranom UI
 ├── README.md          Persian documentation
 └── README.en.md       English documentation
 ```
@@ -156,7 +149,7 @@ python -m venv env
 
 ```bash
 ./env/Scripts/python.exe scripts/tts_onnx.py "سلام، حال شما چطور است؟"
-./env/Scripts/python.exe scripts/server.py   # Web demo: http://127.0.0.1:8000
+./env/Scripts/python.exe scripts/server.py   # Taranom UI: http://127.0.0.1:8000
 ```
 
 > The `Nimaone/pocket-tts-farsi-v2-onnx` package includes all ONNX graphs, constants, the manifest, and the two small runtime files `tokenizer_ph.model` and `normalize_fa.py` — what `scripts/export_unified.py` produces plus those two files. No need to run torch.
@@ -175,7 +168,7 @@ python -m venv env
 `requirements.txt` has two sections; you can install only the needed one:
 
 - **torch path** (`scripts/tts.py`): `pocket-tts`, `transformers`, `soundfile`
-- **ONNX path** (`scripts/tts_onnx.py` and demo): `onnxruntime`, `numpy`, `scipy`, `soundfile`, `sentencepiece` (+ `fastapi`/`uvicorn`/`pydantic`/`typer`/`python-multipart` for the server, `onnx`/`onnxscript` and `pedalboard` only for rebuilding the package and speed control)
+- **ONNX path** (`scripts/tts_onnx.py` and Taranom): `onnxruntime`, `numpy`, `scipy`, `soundfile`, `sentencepiece` (+ `fastapi`/`uvicorn`/`pydantic`/`typer`/`python-multipart` for the server, `onnx`/`onnxscript` and `pedalboard` only for rebuilding the package and speed control)
 
 **2) Download models from HuggingFace** (available, no proxy needed)
 
@@ -197,7 +190,7 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 
 > **Note:** Step 3 requires torch because it exports the graphs from the main model, but the *output* (`model/onnx/`) runs completely without torch. Once the package is built, you can run the ONNX path with the same dependencies.
 
-## Web Demo (UI)
+## Taranom UI
 
 ```bash
 ./env/Scripts/python.exe scripts/server.py
@@ -205,9 +198,13 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 
 Then in browser: http://127.0.0.1:8000
 
-![ParSiGo web demo screenshot](web/readme-demo.png)
+![Taranom studio](docs/taranom-studio.png)
 
-### How to Use the Demo
+![Taranom voice library](docs/taranom-voice-library.png)
+
+![Taranom history](docs/taranom-history.png)
+
+### How to Use Taranom
 
 1. Type the desired Persian text in the text box or select one of the built-in samples.
 2. Select the built-in reference voice or drop your own WAV/MP3/OGG/FLAC file in the side box.
@@ -229,7 +226,7 @@ read as «تُست» instead of «تِست»), you can manually correct the phon
 > **Note:** Only Latin characters are allowed in the phoneme box. If you enter Persian
 > characters, you will get an error — write Persian text in the main text box above.
 
-- Persian RTL interface with modern dark theme (`web/index.html`) — no internet needed
+- Minimal, polished Persian RTL interface, strictly black and white with no color gradients (`web/index.html`) — no internet needed
 - Reference voice selection + **upload your own voice** (WAV/MP3/OGG/FLAC; automatically trimmed to 5 seconds, mono, and resampled to 24kHz; minimum 1 second required)
 - **Two speech modes**: "with comma pauses" (split — each comma/dash gets its own pause) and "smooth and continuous" (pack — comma phrases merged into longer breaths; period/dash/sentence-end pauses preserved)
 - **Speech speed control** 0.7× to 1.35× (limited to 0.6–1.5 on server)
@@ -238,7 +235,7 @@ read as «تُست» instead of «تِست»), you can manually correct the phon
 
 Built-in reference voices:
 
-| File | Demo Name | Description |
+| File | Name in Taranom | Description |
 |---|---|---|
 | `voices/male_hello.wav` | آقا · صمیمی | Male voice, calm and friendly tone |
 | `voices/female_narration.wav` | بانو · روایت | Female voice, narrator |
@@ -246,7 +243,7 @@ Built-in reference voices:
 
 > With some texts `male_hello.wav` speaks the reference clip's own words instead of your text (issue #3). Until that is fixed, pick `male_news.wav` or `female_narration.wav`.
 
-Demo limit: maximum 800 characters of text per request.
+Taranom limit: maximum 800 characters of text per request.
 
 ## Command Line Usage
 
@@ -305,7 +302,7 @@ print(OnnxG2P().phonemise("اقتصاد آمریکا"))   # -> "?eqtesAde ?Amrik
 
 | Method | Path | Input | Output |
 |---|---|---|---|
-| `GET` | `/` | — | Demo page (`web/index.html`) |
+| `GET` | `/` | — | Taranom page (`web/index.html`) |
 | `GET` | `/api/config` | — | `{max_text, max_phonemes, engines: [{id, name, phonemes, available}]}` |
 | `GET` | `/api/voices` | — | `{voices: [{id, name, desc, builtin}]}` |
 | `POST` | `/api/tts` | `{text, voice, pace?, mode?, engine?}` | `{id, phonemes, duration, pace, mode, sentences, engine}` |
@@ -347,7 +344,7 @@ curl -X POST localhost:8000/api/tts-phonemes \
 
 - **`NOT_FOUND: ...tokenizer_ph.model` or `ModuleNotFoundError: No module named 'normalize_fa'`**: the downloaded ONNX package is an older one without those two files; run the download command of step 2 again (only new files are fetched).
 
-- **Reference voice**: Must be ≤ 5 seconds; longer causes the model to continue its own sentence instead of your text. In the demo and ONNX engine automatic trimming is performed. Voices whose first syllable is much louder than the rest are also automatically corrected (otherwise the model replays each part starting from its first word). This automatic fix is not enough for every voice; if one reference voice produces speech unrelated to your text, switch to another voice.
+- **Reference voice**: Must be ≤ 5 seconds; longer causes the model to continue its own sentence instead of your text. In Taranom and the ONNX engine automatic trimming is performed. Voices whose first syllable is much louder than the rest are also automatically corrected (otherwise the model replays each part starting from its first word). This automatic fix is not enough for every voice; if one reference voice produces speech unrelated to your text, switch to another voice.
 - **Repetition or corrupted output**: The ONNX engine generates each chunk up to 3 times and picks the best (silence, burst-silence, dropped words, abnormal length, mid-sentence pause). If it is still problematic, run again — it is random. For exact reproduction, use `--seed 42`.
 - **Phonemes directly**: The model does not understand raw Persian text; always pass through `phonemise()` or `synthesize_text()`. (In the ONNX CLI, passing a phoneme string is also supported.)
 - **English words**: Persian text with English words (like "Windows", "network") is automatically converted to Persian script; otherwise they are removed.

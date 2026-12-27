@@ -2,20 +2,13 @@
 
 <img src="web/logo.png" width="128" alt="لوگوی ترنم">
 
-<h1 align="center">پارسی‌گو (تبدیل متن فارسی به گفتار)</h1>
+<h1 align="center">ترنم (تبدیل متن فارسی به گفتار)</h1>
 
 <p align="center"><b>pocket-tts-farsi-v2 — ONNX version setup</b></p>
 
 **فارسی** | [English](README.en.md)
 
-<a href="docs/demo.mp4"><img src="docs/demo-poster.jpg" width="640" alt="دموی ویدیویی پارسی‌گو — انتخاب صدا، تایپ متن و تولید گفتار در وب‌اپ"></a>
-
-https://github.com/user-attachments/assets/dfc735c3-65fb-473a-a437-747efd8ede20
-
-🎬 **دموی ویدیویی ۷۰ ثانیه‌ای (با صدا)** — انتخاب صدای مرجع، تولید جملهٔ نمونه،
-آپلود یک نمونهٔ صوتی ۵ ثانیه‌ای و کلونینگ آن روی یک پاراگراف بلند.
-(نسخهٔ دانلودی داخل ریپو: [docs/demo.mp4](docs/demo.mp4) — پوستر:
-[docs/demo-poster.jpg](docs/demo-poster.jpg))
+<img src="docs/taranom-studio.png" width="900" alt="رابط مینیمال سیاه‌وسفید ترنم — ادیتور متن و تنظیمات صدا">
 
 </div>
 
@@ -31,7 +24,7 @@ lazy بار می‌کند و UI هم موتورهای نصب‌شده را به�
 pocket-tts-farsi-v2 (FlowLM ۶ لایه) با ONNX خالص (بدون torch) و RTF ~۰٫۹ سنتز
 می‌کند و یک مسیر torch مرجع (`scripts/tts.py`) هم برای توسعه و صحت‌سنجی دارد.
 
-دموی وب: `./env/Scripts/python.exe scripts/server.py` → http://127.0.0.1:8000
+رابط ترنم: `./env/Scripts/python.exe scripts/server.py` → http://127.0.0.1:8000
 (host/port با متغیرهای محیطی `PARSIGO_HOST`/`PARSIGO_PORT` قابل تغییر است)
 
 - 🎧 **نمونه صدا (بدون نصب):** [دموی آنلاین](https://nimaone-persian-tts-onnx.static.hf.space)
@@ -133,18 +126,18 @@ persian_tts/
 │   └── onnx/          پکیج ONNX یکپارچه (~۴۸۰MB): گراف‌ها + manifest.json + tokenizer_ph.model و normalize_fa.py
 ├── voices/            صداهای مرجع داخلی (≤ ۵ ثانیه)
 ├── output/            فایل‌های WAV تولیدشده (در گیت نیست)
-├── uploads/           صداهای بارگذاری‌شده از طریق دمو (در گیت نیست)
+├── uploads/           صداهای بارگذاری‌شده از طریق ترنم (در گیت نیست)
 ├── docs/              مستندات فنی: امکان‌سنجی و بهینه‌سازی ONNX
 ├── scripts/
 │   ├── persian_tts.py ماژول خط لوله torch (load_g2p, phonemise, synthesize)
 │   ├── tts.py         CLI مسیر torch
 │   ├── tts_onnx.py    موتور و CLI مسیر ONNX (بدون torch)
 │   ├── g2p_onnx.py    G2P خالص ONNX (قابل استفاده مستقل)
-│   ├── server.py      سرور دموی وب (FastAPI) + API
+│   ├── server.py      سرور ترنم (FastAPI) + API
 │   ├── export_unified.py  سازندهٔ پکیج model/onnx/ (یکبار، با torch)
 │   ├── test_tts_onnx.py   صحت‌سنجی و بنچمارک موتور ONNX در برابر torch
 │   └── onnx_dev/      اسکریپت‌های توسعه ONNX (spike/parity؛ تاریخی)
-├── web/index.html     رابط فارسی RTL دموی وب
+├── web/index.html     رابط فارسی RTL ترنم
 ├── README.md          مستندات فارسی
 └── README.en.md       English documentation
 ```
@@ -190,7 +183,7 @@ python -m venv env
 
 ```bash
 ./env/Scripts/python.exe scripts/tts_onnx.py "سلام، حال شما چطور است؟"
-./env/Scripts/python.exe scripts/server.py   # دموی وب: http://127.0.0.1:8000
+./env/Scripts/python.exe scripts/server.py   # رابط ترنم: http://127.0.0.1:8000
 ```
 
 > پکیج `Nimaone/pocket-tts-farsi-v2-onnx` شامل تمام گراف‌های ONNX، ثابت‌ها، manifest و دو
@@ -211,7 +204,7 @@ python -m venv env
 `requirements.txt` دو بخش دارد و می‌توانید فقط بخش موردنیاز را نصب کنید:
 
 - **مسیر torch** (`scripts/tts.py`): `pocket-tts`، `transformers`، `soundfile`
-- **مسیر ONNX** (`scripts/tts_onnx.py` و دمو): `onnxruntime`، `numpy`، `scipy`،
+- **مسیر ONNX** (`scripts/tts_onnx.py` و ترنم): `onnxruntime`، `numpy`، `scipy`،
   `soundfile`، `sentencepiece` (+ `fastapi`/`uvicorn`/`pydantic`/`typer`/`python-multipart` برای سرور، `onnx`/`onnxscript`
   و `pedalboard` فقط برای ساخت مجدد پکیج و کنترل سرعت)
 
@@ -237,7 +230,7 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 > *خروجی* آن (`model/onnx/`) کاملاً بدون torch اجرا می‌شود. وقتی پکیج ساخته شد، می‌توانید
 > مسیر ONNX را با همان وابستگی‌ها اجرا کنید.
 
-## دموی وب (UI)
+## رابط ترنم (UI)
 
 ```bash
 ./env/Scripts/python.exe scripts/server.py
@@ -245,14 +238,18 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 
 سپس در مرورگر: http://127.0.0.1:8000
 
-![نمای دموی وب پارسی‌گو](web/readme-demo.png)
+![استودیوی ترنم](docs/taranom-studio.png)
+
+![کتابخانهٔ صدای ترنم](docs/taranom-voice-library.png)
+
+![تاریخچهٔ ترنم](docs/taranom-history.png)
 
 موتورها به‌صورت خودکار از `/api/config` می‌آیند: هر موتوری که روی ماشین نصب
 باشد چیپ خودش را کنار انتخاب صدا دارد (در نصب‌های چندموتوره، موتورهای بدون
 مرحلهٔ فونم تب فونم را غیرفعال می‌کنند). نشان کنار هر موتور، دستگاه اجرا را
 نشان می‌دهد (CPU / GPU).
 
-### نحوهٔ کار با دمو
+### نحوهٔ کار با ترنم
 
 1. متن فارسی موردنظر را در کادر متن بنویسید یا یکی از نمونه‌های آماده را انتخاب کنید.
 2. صدای مرجع داخلی را انتخاب کنید یا فایل WAV/MP3/OGG/FLAC خود را در کادر کناری رها کنید.
@@ -274,7 +271,7 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 > **نکته:** در کادر فونم فقط حروف لاتین مجاز است. اگر حروف فارسی بنویسید، خطا
 > دریافت می‌کنید — متن فارسی را در کادر بالاتر بنویسید.
 
-- رابط فارسی RTL با تم تیره مدرن (`web/index.html`) — بدون نیاز به اینترنت
+- رابط فارسی RTL مینیمال و پولیش‌شده، کاملاً سیاه‌وسفید و بدون گرادیان رنگی (`web/index.html`) — بدون نیاز به اینترنت
 - انتخاب صدای مرجع + **بارگذاری صدای خودتان** (WAV/MP3/OGG/FLAC؛ خودکار به ۵ ثانیه
   بریده، یک کاناله و به ۲۴kHz ресample می‌شود؛ حداقل ۱ ثانیه لازم است)
 - **دو حالت گفتار**: «با مکث ویرگول‌ها» (split — هر ویرگول/خط تیره مکث خودش را
@@ -286,7 +283,7 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 
 صداهای مرجع داخلی:
 
-| فایل | نام در دمو | توضیح |
+| فایل | نام در ترنم | توضیح |
 |---|---|---|
 | `voices/male_hello.wav` | آقا · صمیمی | صدای مرد، لحن آرام و دوستانه |
 | `voices/female_narration.wav` | بانو · روایت | صدای زن، روایت‌گر |
@@ -295,7 +292,7 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 > `male_hello.wav` با بعضی متن‌ها به‌جای خواندن متن، حرف خودِ صدای مرجع را می‌گوید
 > (ایشوی #3). تا رفع آن، `male_news.wav` یا `female_narration.wav` را انتخاب کنید.
 
-محدودیت دمو: حداکثر ۸۰۰ نویسه متن در هر درخواست.
+محدودیت ترنم: حداکثر ۸۰۰ نویسه متن در هر درخواست.
 
 ## استفاده از خط فرمان
 
@@ -356,7 +353,7 @@ print(OnnxG2P().phonemise("اقتصاد آمریکا"))   # -> "?eqtesAde ?Amrik
 
 | روش | مسیر | ورودی | خروجی |
 |---|---|---|---|
-| `GET` | `/` | — | صفحهٔ دمو (`web/index.html`) |
+| `GET` | `/` | — | صفحهٔ ترنم (`web/index.html`) |
 | `GET` | `/api/config` | — | `{max_text, max_phonemes, engines: [{id, name, phonemes, available}]}` |
 | `GET` | `/api/voices` | — | `{voices: [{id, name, desc, builtin}]}` |
 | `POST` | `/api/tts` | `{text, voice, pace?, mode?, engine?}` | `{id, phonemes, duration, pace, mode, sentences, engine}` |
@@ -401,7 +398,7 @@ curl -X POST localhost:8000/api/tts-phonemes \
   اجرا کنید (فقط فایل‌های تازه دانلود می‌شوند).
 
 - **صدای مرجع**: حتماً ≤ ۵ ثانیه باشد؛ طولانی‌تر باعث می‌شود مدل جملهٔ خودش را ادامه
-  دهد به جای متن شما. در دمو و موتور ONNX برش خودکار انجام می‌شود. صدایی که هجای
+  دهد به جای متن شما. در ترنم و موتور ONNX برش خودکار انجام می‌شود. صدایی که هجای
   اولش بسیار بلندتر از بقیه است نیز بهطور خودکار اصلاح می‌شود (در غیر این صورت مدل
   آن شروع را روی کلمهٔ اول هر بخش بازتولید می‌کند). این اصلاح برای همهٔ صداها کافی
   نیست؛ اگر با یک صدای مرجع خروجی بی‌ربط به متن شد، صدای مرجع را عوض کنید.
