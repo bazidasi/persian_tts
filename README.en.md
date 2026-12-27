@@ -1,22 +1,33 @@
 <div align="center">
 
+<img src="web/logo.png" width="128" alt="ParSiGo logo">
+
 <h1 align="center">ParSiGo (Persian Text-to-Speech)</h1>
 
 <p align="center"><b>pocket-tts-farsi-v2 — ONNX version setup</b></p>
 
 **Persian** | [English](README.en.md)
 
-🎬 [70-second video demo](https://github.com/user-attachments/assets/dfc735c3-65fb-473a-a437-747efd8ede20)
-— downloadable copy in the repo: [docs/demo.mp4](docs/demo.mp4)
+<a href="docs/demo.mp4"><img src="docs/demo-poster.jpg" width="640" alt="ParSiGo video demo — picking a reference voice, typing text and synthesising speech in the web app"></a>
+
+https://github.com/user-attachments/assets/dfc735c3-65fb-473a-a437-747efd8ede20
+
+🎬 **70-second video demo (with audio)** — picking a reference voice,
+synthesising a sample sentence, uploading a 5-second voice clip and cloning it onto a long paragraph.
+(downloadable copy in the repo: [docs/demo.mp4](docs/demo.mp4) — poster:
+[docs/demo-poster.jpg](docs/demo-poster.jpg))
 
 </div>
 
-Persian text-to-speech with **voice cloning**, fully offline on **CPU** — no GPU, no internet connection at runtime. It takes Persian text directly, performs phonemisation and synthesis itself, and outputs WAV at a 24 kHz sample rate.
+Persian text-to-speech with **voice cloning**, fully offline on **CPU** — no GPU, no internet connection at runtime. It takes Persian text directly, performs phonemisation and synthesis itself, and outputs WAV at a 24 kHz sample rate. Optional torch-free GPU execution is supported too — see the [GPU section](#gpu-execution-optional--still-torch-free).
 
-It has two execution paths:
-
-- **Pure ONNX Runtime engine** (`scripts/tts_onnx.py` + `scripts/server.py`) — no torch; installed dependencies are ~200MB on Windows (versus ~1.2GB with torch), same speed as the main engine.
-- **Main torch path** (`scripts/tts.py`) — the reference pocket-tts pipeline; for development and validation.
+The architecture is **engine-centric**: the server (`scripts/server.py`) loads
+each installed engine lazily and the UI automatically lists whatever engines
+are present (presence-driven — an engine whose code or weights are missing is
+not listed at all). The public "Parsigo" engine (pocket) takes phonemes as
+input (automatic G2P + manual editing), runs pocket-tts-farsi-v2 (6-layer
+FlowLM) on pure ONNX (no torch) at ~0.9× RTF, and has a reference torch path
+(`scripts/tts.py`) for development and validation.
 
 Web demo: `./env/Scripts/python.exe scripts/server.py` → http://127.0.0.1:8000
 (host/port overridable via the `PARSIGO_HOST`/`PARSIGO_PORT` environment variables)
@@ -31,8 +42,8 @@ Both paths run the **same model** (identical weights from pocket-tts-farsi-v2); 
 | Criterion | ONNX path (recommended) | PyTorch path (reference) |
 |---|---|---|
 | Dependencies | onnxruntime (ONNX Runtime), numpy, scipy, soundfile, sentencepiece | torch, transformers, pocket-tts, soundfile |
-| Installed dependency size (Windows) | **~200MB** — onnxruntime 46 + numpy 34 + scipy 115 + sentencepiece + soundfile (scipy is only used for resampling reference audio but is unconditionally imported for now) | **~1.2GB** — torch 536 + transformers 112 + pocket-tts (this torch build is the CPU version; default torch install with CUDA is larger) |
-| Model package | `model/onnx/` — 469MB: 4 ONNX graphs + `weights.npz` + `decode_state_init.npz` | `model/v2/` 420MB + `model/g2p/` 32MB |
+| Installed dependency size (Windows) | **~250MB** runtime minimum — onnxruntime 54 + numpy 54 + scipy 134 + sentencepiece + soundfile (scipy is only used for resampling reference audio but is unconditionally imported for now); a full `requirements.txt` install is ~400MB because it also pulls the package-build tools (onnx/onnxscript) | **~1.2GB** — torch 536 + transformers 112 + pocket-tts (this torch build is the CPU version; default torch install with CUDA is larger) |
+| Model package | `model/onnx/` — 469MB: 4 ONNX graphs + `weights.npz` + `decode_state_init.npz` + `tokenizer_ph.model` + `normalize_fa.py` | `model/v2/` 420MB + `model/g2p/` 32MB |
 | GPU | **Not required** — only `CPUExecutionProvider` | Not required (CPU version of torch) |
 | OS / Architecture | Anything ORT supports: Windows, Linux, macOS on x64 and ARM64 | Windows, Linux, macOS (Python only) |
 | Other language use | Yes — ONNX package is standard in C#/.NET, Java, Node.js, and mobile | No (Python only) |
@@ -62,18 +73,41 @@ The ONNX path was not just "getting the export" — the initial export on CPU wa
 
 Both paths were **tried and did not work** (recorded so it does not repeat): IOBinding with reattachment at each step was **slower** (82.6ms vs 74.4ms per step), and int8 quantization was not possible due to incomplete shape inference of dynamic slice operations. A hybrid engine (FlowLM in torch + Mimi in ONNX) was 13% faster than torch itself but did not eliminate torch — it was not chosen for the "runs on any system" goal. Full measurement details in [`docs/onnx-optimizations.md`](docs/onnx-optimizations.md).
 
+## GPU Execution (Optional — Still Torch-Free)
+
+Both engines run on ONNX Runtime; GPU acceleration rides the same architecture — no CUDA SDK setup, no PyTorch:
+
+```bash
+pip uninstall -y onnxruntime
+pip install -r requirements-gpu.txt
+```
+
+- **DirectML** (`onnxruntime-directml`) — the universal one: any DirectX-12 GPU (NVIDIA/AMD/Intel), drivers only. Recommended default.
+- **CUDA** (`onnxruntime-gpu`) — fastest on NVIDIA: Maxwell (9xx) or newer; RTX 50xx needs a CUDA 12.8+ build.
+
+**Smart selection:** at load, if a GPU provider is present the engine runs a
+one-step micro-benchmark (GPU vs CPU) and keeps the winner — an absent, slow
+(old 2 GB cards) or small-VRAM GPU transparently falls back to CPU, nothing
+to configure. Override with the `PARSIGO_EP=cpu|cuda|dml` environment
+variable.
+
+Note: the GPU packages replace the CPU `onnxruntime` package (shared import
+name); the CPU execution provider remains available inside them. For real
+GPU throughput (e.g. a Colab T4), the CUDA EP with `PARSIGO_EP=cuda` is the
+fastest route.
+
 ## Project Structure
 
 ```
 persian_tts/
 ├── env/               Python virtual environment (torch, transformers, pocket-tts)
 ├── model/
-│   ├── v2/            Main TTS model (mehdi-hf/pocket-tts-farsi-v2)
+│   ├── v2/            Main TTS model (mehdi-hf/pocket-tts-farsi-v2) — torch path only
 │   ├── g2p/           Persian→phoneme G2P model (mehdi-hf/Homo-GE2PE-Persian-HF)
-│   └── onnx/          Integrated ONNX package (~480MB) + manifest.json
+│   └── onnx/          Integrated ONNX package (~480MB): graphs + manifest.json + tokenizer_ph.model + normalize_fa.py
 ├── voices/            Reference voices (≤ 5 seconds)
 ├── output/            Generated WAV files (not in git)
-├── uploads/           Uploaded voices via demo (not in git)
+├── uploads/            Uploaded voices via demo (not in git)
 ├── docs/              Technical docs: ONNX feasibility and optimizations
 ├── scripts/
 │   ├── persian_tts.py Pipeline torch module (load_g2p, phonemise, synthesize)
@@ -83,7 +117,7 @@ persian_tts/
 │   ├── server.py      Web demo server (FastAPI) + API
 │   ├── export_unified.py Unified package builder for model/onnx/ (one-time, with torch)
 │   ├── test_tts_onnx.py ONNX engine validation and benchmark vs torch
-│   └── onnx_dev/      ONNX development scripts (spike/bench; historical)
+│   └── onnx_dev/      ONNX development scripts (spike/parity; historical)
 ├── web/index.html     Persian RTL web demo UI
 ├── README.md          Persian documentation
 └── README.en.md       English documentation
@@ -95,22 +129,28 @@ persian_tts/
 
 The ONNX package is downloaded from HuggingFace; no need for torch or building the package.
 
-**1) Virtual environment and lightweight dependencies (~200MB)**
+> **Python 3.11 to 3.14.** `onnxruntime` (up to 1.32) publishes no wheels for Python 3.15, so the install fails there; on Python 3.10 or older pip installs an older release (1.23) that is untested with this project. On Windows, to build the environment with a specific interpreter use `py -3.12 -m venv env`.
 
-```bash
-python -m venv env
-./env/Scripts/python.exe -m pip install onnxruntime numpy scipy soundfile sentencepiece
-./env/Scripts/python.exe -m pip install fastapi uvicorn
-```
-
-**2) Clone the project and download the ONNX package from HuggingFace**
+**1) Clone the project and create the environment (~400MB of dependencies)**
 
 ```bash
 git clone https://github.com/nimaone/persian_tts
 cd persian_tts
-./env/Scripts/python.exe -m pip install -U "huggingface_hub[cli]"
-hf download Nimaone/pocket-tts-farsi-v2-onnx --local-dir model/onnx
+python -m venv env
+./env/Scripts/python.exe -m pip install -r requirements.txt
 ```
+
+> The `./env/Scripts/python.exe` form is for Git Bash and PowerShell. In cmd write it with backslashes (`.\env\Scripts\python.exe`), or run `env\Scripts\activate` first and then use plain `python` and `hf`.
+
+**2) Download the ONNX package from HuggingFace**
+
+```bash
+./env/Scripts/python.exe -m pip install -U "huggingface_hub[cli]"
+# graphs, weights, text tokenizer and normalizer (~469MB) -> model/onnx
+./env/Scripts/hf.exe download Nimaone/pocket-tts-farsi-v2-onnx --local-dir model/onnx
+```
+
+> The package holds everything needed to run. The code loads `tokenizer_ph.model` and `normalize_fa.py` from the package itself; when `model/v2/` has them too (torch path), that copy wins. Downloaded the package earlier? Run the same command again — only new files are fetched.
 
 **3) Run**
 
@@ -119,7 +159,7 @@ hf download Nimaone/pocket-tts-farsi-v2-onnx --local-dir model/onnx
 ./env/Scripts/python.exe scripts/server.py   # Web demo: http://127.0.0.1:8000
 ```
 
-> The `Nimaone/pocket-tts-farsi-v2-onnx` package includes all ONNX graphs, constants, and manifest — the same contents that `scripts/export_unified.py` produces. No need to run torch.
+> The `Nimaone/pocket-tts-farsi-v2-onnx` package includes all ONNX graphs, constants, the manifest, and the two small runtime files `tokenizer_ph.model` and `normalize_fa.py` — what `scripts/export_unified.py` produces plus those two files. No need to run torch.
 
 ### torch Path (Only for Development and Validation)
 
@@ -135,7 +175,7 @@ python -m venv env
 `requirements.txt` has two sections; you can install only the needed one:
 
 - **torch path** (`scripts/tts.py`): `pocket-tts`, `transformers`, `soundfile`
-- **ONNX path** (`scripts/tts_onnx.py` and demo): `onnxruntime`, `numpy`, `scipy`, `soundfile`, `sentencepiece` (+ `fastapi`/`uvicorn` for server, `onnx`/`onnxscript` and `pedalboard` only for rebuilding package and speed control)
+- **ONNX path** (`scripts/tts_onnx.py` and demo): `onnxruntime`, `numpy`, `scipy`, `soundfile`, `sentencepiece` (+ `fastapi`/`uvicorn`/`pydantic`/`typer`/`python-multipart` for the server, `onnx`/`onnxscript` and `pedalboard` only for rebuilding the package and speed control)
 
 **2) Download models from HuggingFace** (available, no proxy needed)
 
@@ -155,7 +195,7 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 ./env/Scripts/python.exe scripts/export_unified.py
 ```
 
-> **Note:** Step 3 requires torch because it exports the graphs from the main model, but the *output* (`model/onnx/`) runs completely without torch. Once the package is built, you can run the ONNX path with the same ~200MB dependencies.
+> **Note:** Step 3 requires torch because it exports the graphs from the main model, but the *output* (`model/onnx/`) runs completely without torch. Once the package is built, you can run the ONNX path with the same dependencies.
 
 ## Web Demo (UI)
 
@@ -164,6 +204,8 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 ```
 
 Then in browser: http://127.0.0.1:8000
+
+![ParSiGo web demo screenshot](web/readme-demo.png)
 
 ### How to Use the Demo
 
@@ -202,6 +244,8 @@ Built-in reference voices:
 | `voices/female_narration.wav` | بانو · روایت | Female voice, narrator |
 | `voices/male_news.wav` | آقا · خبری | Male voice, news tone |
 
+> With some texts `male_hello.wav` speaks the reference clip's own words instead of your text (issue #3). Until that is fixed, pick `male_news.wav` or `female_narration.wav`.
+
 Demo limit: maximum 800 characters of text per request.
 
 ## Command Line Usage
@@ -215,7 +259,7 @@ Demo limit: maximum 800 characters of text per request.
 | Argument | Default | Description |
 |---|---|---|
 | Text | `سلام، حال شما چطور است؟` | Persian text **or** phoneme string (auto-detected) |
-| Reference voice | `voices/male_hello.wav` | Reference WAV file (≤ 5 seconds) |
+| Reference voice | `voices/male_news.wav` | Reference WAV file (≤ 5 seconds) |
 | Output | `output/tts_onnx.wav` | Output file path |
 | `--seed N` | Random | For exact reproduction of output |
 | `--pack` | Empty | "Smooth and continuous" mode (merge comma phrases) |
@@ -241,13 +285,13 @@ import sys; sys.path.insert(0, "scripts")
 # ONNX path (without torch)
 from tts_onnx import OnnxTts
 eng = OnnxTts()                       # seed= for reproduction
-audio = eng.synthesize_text("سلام دنیا", "voices/male_hello.wav", mode="pack")
+audio = eng.synthesize_text("سلام دنیا", "voices/male_news.wav", mode="pack")
 # Or directly on phonemes: eng.synthesize("salAm donyA", voice, pace=1.0)
 
 # torch path
 from persian_tts import load_g2p, load_tts, synthesize
 g2p = load_g2p(); tts = load_tts()
-synthesize("سلام دنیا", "voices/male_hello.wav", "output/x.wav", tts=tts, g2p=g2p)
+synthesize("سلام دنیا", "voices/male_news.wav", "output/x.wav", tts=tts, g2p=g2p)
 
 # G2P only
 from g2p_onnx import OnnxG2P
@@ -262,8 +306,9 @@ print(OnnxG2P().phonemise("اقتصاد آمریکا"))   # -> "?eqtesAde ?Amrik
 | Method | Path | Input | Output |
 |---|---|---|---|
 | `GET` | `/` | — | Demo page (`web/index.html`) |
+| `GET` | `/api/config` | — | `{max_text, max_phonemes, engines: [{id, name, phonemes, available}]}` |
 | `GET` | `/api/voices` | — | `{voices: [{id, name, desc, builtin}]}` |
-| `POST` | `/api/tts` | `{text, voice, pace?, mode?}` | `{id, phonemes, duration, pace, mode, sentences}` |
+| `POST` | `/api/tts` | `{text, voice, pace?, mode?, engine?}` | `{id, phonemes, duration, pace, mode, sentences, engine}` |
 | `POST` | `/api/phonemize` | `{text, mode?}` | `{phonemes}` |
 | `POST` | `/api/tts-phonemes` | `{phonemes, voice, pace?}` | `{id, phonemes, duration, pace, mode, sentences}` |
 | `GET` | `/api/audio/{id}` | — | WAV (`audio/wav`) |
@@ -274,7 +319,7 @@ Example:
 ```bash
 curl -X POST localhost:8000/api/tts \
   -H 'Content-Type: application/json' \
-  -d '{"text":"سلام، حال شما چطور است؟","voice":"male_hello.wav","mode":"pack"}'
+  -d '{"text":"سلام، حال شما چطور است؟","voice":"male_news.wav","mode":"pack"}'
 # -> {"id":"a1b2c3d4e5f6","phonemes":"salAm hAle SomA Cetor ?ast","duration":2.41,...}
 # Audio:  curl localhost:8000/api/audio/a1b2c3d4e5f6 --output out.wav
 
@@ -287,17 +332,22 @@ curl -X POST localhost:8000/api/phonemize \
 # Generate speech from corrected phonemes:
 curl -X POST localhost:8000/api/tts-phonemes \
   -H 'Content-Type: application/json' \
-  -d '{"phonemes":"?avvalin test rA ?anjAm dAdam","voice":"male_hello.wav"}'
+  -d '{"phonemes":"?avvalin test rA ?anjAm dAdam","voice":"male_news.wav"}'
 # -> {"id":"b2c3d4e5f6a1","phonemes":"?avvalin test rA ?anjAm dAdam","duration":1.57,...}
 ```
 
 - `voice` is either a built-in voice name or `upload:NAME.wav` (from `/api/voices`).
 - `mode` must be `split` or `pack`; `pace` is limited to 0.6–1.5.
+- `engine` is the engine id (`pocket` is the default); installed engines are
+  listed by `/api/config`. `/api/phonemize` and `/api/tts-phonemes` are
+  pocket-only (engines without a phoneme stage reject these endpoints).
 - Uploaded voices are stored in `uploads/voices/` (not in git).
 
 ## Important Notes and Troubleshooting
 
-- **Reference voice**: Must be ≤ 5 seconds; longer causes the model to continue its own sentence instead of your text. In the demo and ONNX engine automatic trimming is performed. Voices whose first syllable is much louder than the rest are also automatically corrected (otherwise the model replays each part starting from its first word).
+- **`NOT_FOUND: ...tokenizer_ph.model` or `ModuleNotFoundError: No module named 'normalize_fa'`**: the downloaded ONNX package is an older one without those two files; run the download command of step 2 again (only new files are fetched).
+
+- **Reference voice**: Must be ≤ 5 seconds; longer causes the model to continue its own sentence instead of your text. In the demo and ONNX engine automatic trimming is performed. Voices whose first syllable is much louder than the rest are also automatically corrected (otherwise the model replays each part starting from its first word). This automatic fix is not enough for every voice; if one reference voice produces speech unrelated to your text, switch to another voice.
 - **Repetition or corrupted output**: The ONNX engine generates each chunk up to 3 times and picks the best (silence, burst-silence, dropped words, abnormal length, mid-sentence pause). If it is still problematic, run again — it is random. For exact reproduction, use `--seed 42`.
 - **Phonemes directly**: The model does not understand raw Persian text; always pass through `phonemise()` or `synthesize_text()`. (In the ONNX CLI, passing a phoneme string is also supported.)
 - **English words**: Persian text with English words (like "Windows", "network") is automatically converted to Persian script; otherwise they are removed.
@@ -329,7 +379,11 @@ Model weights are not created by this repository; this project uses models publi
 | Persian→Phoneme G2P | [`mehdi-hf/Homo-GE2PE-Persian-HF`](https://huggingface.co/mehdi-hf/Homo-GE2PE-Persian-HF) | Backport from [`MahtaFetrat/Homo-GE2PE-Persian`](https://huggingface.co/MahtaFetrat/Homo-GE2PE-Persian) written by **Elnaz Rahmati** and colleagues | MIT © 2025 Elnaz Rahmati |
 | Base library and architecture | [`pocket-tts`](https://pypi.org/project/pocket-tts/) version 3.1.0 | [Kyutai](https://kyutai.org) | MIT |
 
-**License Warning — Commercial Use Prohibited:** The TTS model is released under **CC-BY-NC-4.0** (a restriction inherited from the training data) and commercial use of its output is not permitted. For commercial use you must obtain a license from the creator or look for a different model.
+**License warnings:**
+
+- The pocket TTS model is released under **CC-BY-NC-4.0** (a restriction
+  inherited from the training data); commercial use of its output is not
+  permitted.
 
 **About G2P:** What is in `mehdi-hf/Homo-GE2PE-Persian-HF` is not a new model; the weights are byte-by-byte the same as `MahtaFetrat/Homo-GE2PE-Persian` and the only change is packaging (from_pretrained format without dependency on Parsivar). All model credit goes to the original authors.
 

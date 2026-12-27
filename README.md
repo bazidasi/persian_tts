@@ -1,26 +1,35 @@
 <div align="center">
 
+<img src="web/logo.png" width="128" alt="لوگوی پارسی‌گو">
+
 <h1 align="center">پارسی‌گو (تبدیل متن فارسی به گفتار)</h1>
 
 <p align="center"><b>pocket-tts-farsi-v2 — ONNX version setup</b></p>
 
 **فارسی** | [English](README.en.md)
 
-🎬 [دموی ویدیویی ۷۰ ثانیه‌ای](https://github.com/user-attachments/assets/dfc735c3-65fb-473a-a437-747efd8ede20)
-— نسخهٔ دانلودی داخل ریپو: [docs/demo.mp4](docs/demo.mp4)
+<a href="docs/demo.mp4"><img src="docs/demo-poster.jpg" width="640" alt="دموی ویدیویی پارسی‌گو — انتخاب صدا، تایپ متن و تولید گفتار در وب‌اپ"></a>
+
+https://github.com/user-attachments/assets/dfc735c3-65fb-473a-a437-747efd8ede20
+
+🎬 **دموی ویدیویی ۷۰ ثانیه‌ای (با صدا)** — انتخاب صدای مرجع، تولید جملهٔ نمونه،
+آپلود یک نمونهٔ صوتی ۵ ثانیه‌ای و کلونینگ آن روی یک پاراگراف بلند.
+(نسخهٔ دانلودی داخل ریپو: [docs/demo.mp4](docs/demo.mp4) — پوستر:
+[docs/demo-poster.jpg](docs/demo-poster.jpg))
 
 </div>
 
 تبدیل متن فارسی به گفتار با **کلونینگ صدا**، کاملاً آفلاین روی **CPU** — بدون GPU، بدون
 ارتباط با اینترنت در زمان اجرا. متن فارسی را مستقیم می‌گیرد، فونم‌سازی و سنتز را خودش
-انجام می‌دهد و خروجی WAV با نرخ نمونه ۲۴ کیلوهرتز میدهد.
+انجام می‌دهد و خروجی WAV با نرخ نمونه ۲۴ کیلوهرتز میدهد. (اجرای روی GPU هم به‌صورت
+اختیاری و بدون torch پشتیبانی می‌شود — [بخش GPU](#اجرای-روی-gpu-اختیاری--کاملاً-بدون-torch).)
 
-دو مسیر اجرا دارد:
-
-- **موتور ONNX خالص** (`scripts/tts_onnx.py` + `scripts/server.py`) — بدون torch،
-  وابستگی‌های نصب‌شده ~۲۰۰MB در ویندوز (در برابر ~۱٫۲GB با torch)، هم‌سرعت موتور اصلی.
-- **مسیر torch اصلی** (`scripts/tts.py`) — خط لوله مرجع pocket-tts؛ برای توسعه و
-  صحت‌سنجی.
+معماری برنامه **موتور-محور** است: سرور (`scripts/server.py`) هر موتور موجود را
+lazy بار می‌کند و UI هم موتورهای نصب‌شده را به‌صورت خودکار نشان می‌دهد
+(presence-driven — موتوری که کدش یا وزن‌هایش نباشد اصلاً لیست نمی‌شود). موتور
+عمومی «پارسی‌گو» (pocket) فونم را ورودی می‌گیرد (G2P خودکار + ویرایش دستی)، روی
+pocket-tts-farsi-v2 (FlowLM ۶ لایه) با ONNX خالص (بدون torch) و RTF ~۰٫۹ سنتز
+می‌کند و یک مسیر torch مرجع (`scripts/tts.py`) هم برای توسعه و صحت‌سنجی دارد.
 
 دموی وب: `./env/Scripts/python.exe scripts/server.py` → http://127.0.0.1:8000
 (host/port با متغیرهای محیطی `PARSIGO_HOST`/`PARSIGO_PORT` قابل تغییر است)
@@ -39,8 +48,8 @@
 | معیار | مسیر ONNX (توصیه‌شده) | مسیر PyTorch (مرجع) |
 |---|---|---|
 | وابستگی‌ها | onnxruntime، numpy، scipy، soundfile، sentencepiece | torch، transformers، pocket-tts، soundfile |
-| حجم وابستگی‌های نصب‌شده (ویندوز) | **~۲۰۰MB** — onnxruntime ۴۶ + numpy ۳۴ + scipy ۱۱۵ + sentencepiece + soundfile (scipy فقط برای resample صدای مرجع استفاده می‌شود ولی فعلاً import غیرشرطی است) | **~۱٫۲GB** — torch ۵۳۶ + transformers ۱۱۲ + pocket-tts (این محیط torch نسخهٔ CPU دارد؛ نصب پیشفرض torch با CUDA بزرگتر است) |
-| بستهٔ مدل | `model/onnx/` — ۴۶۹MB: ۴ گراف ONNX + `weights.npz` + `decode_state_init.npz` | `model/v2/` ۴۲۰MB + `model/g2p/` ۳۲MB |
+| حجم وابستگی‌های نصب‌شده (ویندوز) | **~۲۵۰MB** حداقلِ زمان اجرا — onnxruntime ۵۴ + numpy ۵۴ + scipy ۱۳۴ + sentencepiece + soundfile (scipy فقط برای resample صدای مرجع استفاده می‌شود ولی فعلاً import غیرشرطی است)؛ نصب کامل با `requirements.txt` ~۴۰۰MB است چون بسته‌های ساخت پکیج (onnx/onnxscript) را هم می‌آورد | **~۱٫۲GB** — torch ۵۳۶ + transformers ۱۱۲ + pocket-tts (این محیط torch نسخهٔ CPU دارد؛ نصب پیشفرض torch با CUDA بزرگتر است) |
+| بستهٔ مدل | `model/onnx/` — ۴۶۹MB: ۴ گراف ONNX + `weights.npz` + `decode_state_init.npz` + `tokenizer_ph.model` و `normalize_fa.py` | `model/v2/` ۴۲۰MB + `model/g2p/` ۳۲MB |
 | GPU | **لازم نیست** — فقط `CPUExecutionProvider` | لازم نیست (نسخهٔ CPUِ torch) |
 | سیستم‌عامل / معماری | هر چیزی که ORT پشتیبانی می‌کند: ویندوز، لینوکس، macOS روی x64 و ARM64 | ویندوز، لینوکس، macOS (فقط در پایتون) |
 | استفاده از زبان‌های دیگر | بله — پکیج ONNX استاندارد در C#/.NET، جاوا، Node.js و موبایل | خیر (فقط پایتون) |
@@ -97,15 +106,31 @@ quantization به دلیل shape inference ناقصِ sliceهای داینامی
 نمی‌کند — برای هدف «اجرا روی هر سیستمی» انتخاب نشد. جزئیات کاملِ اندازه‌گیری‌ها در
 [`docs/onnx-optimizations.md`](docs/onnx-optimizations.md).
 
+## اجرای روی GPU (اختیاری — کاملاً بدون torch)
+
+موتورها با ONNX Runtime اجرا می‌شوند و مسیر GPU هم همان است — بدون CUDA SDK دستی و بدون PyTorch:
+
+```bash
+pip uninstall -y onnxruntime
+pip install -r requirements-gpu.txt
+```
+
+- **DirectML** (`onnxruntime-directml`) — جامع‌ترین: هر GPU با DirectX 12 (NVIDIA/AMD/Intel)، فقط درایور، بدون هیچ SDK. پیشنهاد پیش‌فرض.
+- **CUDA** (`onnxruntime-gpu`) — سریع‌ترین روی انویدیا: GPUهای Maxwell (9xx) به بعد؛ برای RTX 50xx بیلد CUDA 12.8+ لازم است.
+
+**رفتار هوشمند:** موتور موقع بارگذاری، اگر provider گرافیکی موجود باشد یک میکروبنچمارک یک‌گامی GPU در برابر CPU می‌گیرد و بردنده را انتخاب می‌کند — GPU ناموجود، کند (مثل کارت‌های قدیمی ۲GB) یا کم‌حافظه، شفاف به CPU برمی‌گردد و هیچ تنظیمی لازم نیست. اجبار دستی: متغیر محیطی `PARSIGO_EP=cpu|cuda|dml`.
+
+نکته: `onnxruntime-directml`/`onnxruntime-gpu` جایگزین پکیج CPU می‌شوند (یک import مشترک)؛ CPU provider داخلشان باقی می‌ماند. برای سرعت واقعی GPU (مثلاً T4 کولاب)، CUDA EP با `PARSIGO_EP=cuda` سریع‌ترین است.
+
 ## ساختار پروژه
 
 ```
 persian_tts/
 ├── env/               محیط مجازی پایتون (torch, transformers, pocket-tts)
 ├── model/
-│   ├── v2/            مدل اصلی TTS (mehdi-hf/pocket-tts-farsi-v2)
+│   ├── v2/            مدل اصلی TTS (mehdi-hf/pocket-tts-farsi-v2) — فقط مسیر torch
 │   ├── g2p/           مدل G2P فارسی→فونم (mehdi-hf/Homo-GE2PE-Persian-HF)
-│   └── onnx/          پکیج ONNX یکپارچه (~۴۸۰MB) + manifest.json
+│   └── onnx/          پکیج ONNX یکپارچه (~۴۸۰MB): گراف‌ها + manifest.json + tokenizer_ph.model و normalize_fa.py
 ├── voices/            صداهای مرجع داخلی (≤ ۵ ثانیه)
 ├── output/            فایل‌های WAV تولیدشده (در گیت نیست)
 ├── uploads/           صداهای بارگذاری‌شده از طریق دمو (در گیت نیست)
@@ -118,7 +143,7 @@ persian_tts/
 │   ├── server.py      سرور دموی وب (FastAPI) + API
 │   ├── export_unified.py  سازندهٔ پکیج model/onnx/ (یکبار، با torch)
 │   ├── test_tts_onnx.py   صحت‌سنجی و بنچمارک موتور ONNX در برابر torch
-│   └── onnx_dev/      اسکریپت‌های توسعه ONNX (spike/bench؛ تاریخی)
+│   └── onnx_dev/      اسکریپت‌های توسعه ONNX (spike/parity؛ تاریخی)
 ├── web/index.html     رابط فارسی RTL دموی وب
 ├── README.md          مستندات فارسی
 └── README.en.md       English documentation
@@ -130,22 +155,36 @@ persian_tts/
 
 پکیج آمادهٔ ONNX از HuggingFace دانلود می‌شود؛ نیازی به torch یا ساخت پکیج نیست.
 
-**۱) محیط مجازی و وابستگی‌های سبک (~۲۰۰MB)**
+> **نسخهٔ پایتون: ۳٫۱۱ تا ۳٫۱۴.** `onnxruntime` (تا نسخهٔ ۱٫۳۲) برای پایتون ۳٫۱۵ wheel ندارد
+> و نصب آن شکست می‌خورد؛ روی پایتون ۳٫۱۰ و پایین‌تر pip نسخهٔ قدیمی‌تر (۱٫۲۳) را نصب می‌کند
+> که با این پروژه تست نشده است. در ویندوز اگر چند نسخهٔ پایتون نصب دارید، محیط را با
+> نسخهٔ دلخواه بسازید: `py -3.12 -m venv env`.
 
-```bash
-python -m venv env
-./env/Scripts/python.exe -m pip install onnxruntime numpy scipy soundfile sentencepiece
-./env/Scripts/python.exe -m pip install fastapi uvicorn
-```
-
-**۲) کلون پروژه و دانلود پکیج ONNX از HuggingFace**
+**۱) کلون پروژه و محیط مجازی (وابستگی‌ها ~۴۰۰MB)**
 
 ```bash
 git clone https://github.com/nimaone/persian_tts
 cd persian_tts
-./env/Scripts/python.exe -m pip install -U "huggingface_hub[cli]"
-hf download Nimaone/pocket-tts-farsi-v2-onnx --local-dir model/onnx
+python -m venv env
+./env/Scripts/python.exe -m pip install -r requirements.txt
 ```
+
+> مسیر `./env/Scripts/python.exe` برای Git Bash و PowerShell است. در cmd همان را با
+> بک‌اسلش بنویسید (`.\env\Scripts\python.exe`)، یا اول `env\Scripts\activate` را اجرا
+> کنید و از آن به بعد به‌جای مسیر کامل فقط `python` و `hf` بنویسید.
+
+**۲) دانلود پکیج ONNX از HuggingFace**
+
+```bash
+./env/Scripts/python.exe -m pip install -U "huggingface_hub[cli]"
+# گراف‌ها، وزن‌ها، توکنایزر و نرمال‌ساز متن (~۴۶۹MB) -> model/onnx
+./env/Scripts/hf.exe download Nimaone/pocket-tts-farsi-v2-onnx --local-dir model/onnx
+```
+
+> پکیج همه‌چیزِ لازم برای اجرا را دارد. `tokenizer_ph.model` و `normalize_fa.py` را کد از
+> خودِ پکیج می‌خواند؛ اگر در `model/v2/` هم باشند (مسیر torch) همان‌ها اولویت دارند.
+> پکیج را پیش‌تر دانلود کرده‌اید؟ همین دستور را دوباره اجرا کنید؛ فقط فایل‌های تازه
+> دانلود می‌شوند.
 
 **۳) اجرا**
 
@@ -154,8 +193,9 @@ hf download Nimaone/pocket-tts-farsi-v2-onnx --local-dir model/onnx
 ./env/Scripts/python.exe scripts/server.py   # دموی وب: http://127.0.0.1:8000
 ```
 
-> پکیج `Nimaone/pocket-tts-farsi-v2-onnx` شامل تمام گراف‌های ONNX، ثابت‌ها و manifest
-> است — همان محتویاتی که `scripts/export_unified.py` می‌سازد. نیازی به اجرای torch ندارید.
+> پکیج `Nimaone/pocket-tts-farsi-v2-onnx` شامل تمام گراف‌های ONNX، ثابت‌ها، manifest و دو
+> فایل کوچکِ `tokenizer_ph.model` و `normalize_fa.py` است — همان محتویاتی که
+> `scripts/export_unified.py` می‌سازد، به‌علاوهٔ آن دو فایل. نیازی به اجرای torch ندارید.
 
 ### مسیر torch (فقط برای توسعه و صحت‌سنجی)
 
@@ -172,7 +212,7 @@ python -m venv env
 
 - **مسیر torch** (`scripts/tts.py`): `pocket-tts`، `transformers`، `soundfile`
 - **مسیر ONNX** (`scripts/tts_onnx.py` و دمو): `onnxruntime`، `numpy`، `scipy`،
-  `soundfile`، `sentencepiece` (+ `fastapi`/`uvicorn` برای سرور، `onnx`/`onnxscript`
+  `soundfile`، `sentencepiece` (+ `fastapi`/`uvicorn`/`pydantic`/`typer`/`python-multipart` برای سرور، `onnx`/`onnxscript`
   و `pedalboard` فقط برای ساخت مجدد پکیج و کنترل سرعت)
 
 **۲) دانلود مدل‌ها از HuggingFace** (در دسترس است، بدون پراکسی)
@@ -195,7 +235,7 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 
 > **نکته:** مرحلهٔ ۳ به torch نیاز دارد چون گراف‌ها را از مدل اصلی export می‌کند، اما
 > *خروجی* آن (`model/onnx/`) کاملاً بدون torch اجرا می‌شود. وقتی پکیج ساخته شد، می‌توانید
-> مسیر ONNX را با همان وابستگی‌های ~۲۰۰MB اجرا کنید.
+> مسیر ONNX را با همان وابستگی‌ها اجرا کنید.
 
 ## دموی وب (UI)
 
@@ -204,6 +244,13 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 ```
 
 سپس در مرورگر: http://127.0.0.1:8000
+
+![نمای دموی وب پارسی‌گو](web/readme-demo.png)
+
+موتورها به‌صورت خودکار از `/api/config` می‌آیند: هر موتوری که روی ماشین نصب
+باشد چیپ خودش را کنار انتخاب صدا دارد (در نصب‌های چندموتوره، موتورهای بدون
+مرحلهٔ فونم تب فونم را غیرفعال می‌کنند). نشان کنار هر موتور، دستگاه اجرا را
+نشان می‌دهد (CPU / GPU).
 
 ### نحوهٔ کار با دمو
 
@@ -245,6 +292,9 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 | `voices/female_narration.wav` | بانو · روایت | صدای زن، روایت‌گر |
 | `voices/male_news.wav` | آقا · خبری | صدای مرد، لحن خبرگزاری |
 
+> `male_hello.wav` با بعضی متن‌ها به‌جای خواندن متن، حرف خودِ صدای مرجع را می‌گوید
+> (ایشوی #3). تا رفع آن، `male_news.wav` یا `female_narration.wav` را انتخاب کنید.
+
 محدودیت دمو: حداکثر ۸۰۰ نویسه متن در هر درخواست.
 
 ## استفاده از خط فرمان
@@ -258,7 +308,7 @@ for f in config.json generation_config.json tokenizer_config.json added_tokens.j
 | آرگومان | پیشفرض | توضیح |
 |---|---|---|
 | متن | `سلام، حال شما چطور است؟` | متن فارسی **یا** رشتهٔ فونم (خودکار تشخیص داده می‌شود) |
-| صدای مرجع | `voices/male_hello.wav` | فایل WAV مرجع (≤ ۵ ثانیه) |
+| صدای مرجع | `voices/male_news.wav` | فایل WAV مرجع (≤ ۵ ثانیه) |
 | خروجی | `output/tts_onnx.wav` | مسیر فایل خروجی |
 | `--seed N` | تصادفی | برای بازتولید دقیق یک خروجی |
 | `--pack` | خالی | حالت «یکپارچه و روان» (ادغام عبارات ویرگولی) |
@@ -286,13 +336,13 @@ import sys; sys.path.insert(0, "scripts")
 # مسیر ONNX (بدون torch)
 from tts_onnx import OnnxTts
 eng = OnnxTts()                       # seed= برای بازتولید
-audio = eng.synthesize_text("سلام دنیا", "voices/male_hello.wav", mode="pack")
+audio = eng.synthesize_text("سلام دنیا", "voices/male_news.wav", mode="pack")
 # یا مستقیماً روی فونم: eng.synthesize("salAm donyA", voice, pace=1.0)
 
 # مسیر torch
 from persian_tts import load_g2p, load_tts, synthesize
 g2p = load_g2p(); tts = load_tts()
-synthesize("سلام دنیا", "voices/male_hello.wav", "output/x.wav", tts=tts, g2p=g2p)
+synthesize("سلام دنیا", "voices/male_news.wav", "output/x.wav", tts=tts, g2p=g2p)
 
 # G2P بهتنهایی
 from g2p_onnx import OnnxG2P
@@ -307,8 +357,9 @@ print(OnnxG2P().phonemise("اقتصاد آمریکا"))   # -> "?eqtesAde ?Amrik
 | روش | مسیر | ورودی | خروجی |
 |---|---|---|---|
 | `GET` | `/` | — | صفحهٔ دمو (`web/index.html`) |
+| `GET` | `/api/config` | — | `{max_text, max_phonemes, engines: [{id, name, phonemes, available}]}` |
 | `GET` | `/api/voices` | — | `{voices: [{id, name, desc, builtin}]}` |
-| `POST` | `/api/tts` | `{text, voice, pace?, mode?}` | `{id, phonemes, duration, pace, mode, sentences}` |
+| `POST` | `/api/tts` | `{text, voice, pace?, mode?, engine?}` | `{id, phonemes, duration, pace, mode, sentences, engine}` |
 | `POST` | `/api/phonemize` | `{text, mode?}` | `{phonemes}` |
 | `POST` | `/api/tts-phonemes` | `{phonemes, voice, pace?}` | `{id, phonemes, duration, pace, mode, sentences}` |
 | `GET` | `/api/audio/{id}` | — | WAV (`audio/wav`) |
@@ -319,7 +370,7 @@ print(OnnxG2P().phonemise("اقتصاد آمریکا"))   # -> "?eqtesAde ?Amrik
 ```bash
 curl -X POST localhost:8000/api/tts \
   -H 'Content-Type: application/json' \
-  -d '{"text":"سلام، حال شما چطور است؟","voice":"male_hello.wav","mode":"pack"}'
+  -d '{"text":"سلام، حال شما چطور است؟","voice":"male_news.wav","mode":"pack"}'
 # -> {"id":"a1b2c3d4e5f6","phonemes":"salAm hAle SomA Cetor ?ast","duration":2.41,...}
 # صدا:  curl localhost:8000/api/audio/a1b2c3d4e5f6 --output out.wav
 
@@ -332,20 +383,28 @@ curl -X POST localhost:8000/api/phonemize \
 # ساخت صدا از فونم اصلاح‌شده:
 curl -X POST localhost:8000/api/tts-phonemes \
   -H 'Content-Type: application/json' \
-  -d '{"phonemes":"?avvalin test rA ?anjAm dAdam","voice":"male_hello.wav"}'
+  -d '{"phonemes":"?avvalin test rA ?anjAm dAdam","voice":"male_news.wav"}'
 # -> {"id":"b2c3d4e5f6a1","phonemes":"?avvalin test rA ?anjAm dAdam","duration":1.57,...}
 ```
 
 - `voice` یا نام یک صدای داخلی است یا `upload:NAME.wav` (از `/api/voices`).
 - `mode` باید `split` یا `pack` باشد؛ `pace` در ۰٫۶–۱٫۵ محدود می‌شود.
+- `engine` شناسهٔ موتور است (`pocket` پیش‌فرض)؛ لیست موتورهای نصب‌شده از
+  `/api/config` می‌آید. `/api/phonemize` و `/api/tts-phonemes` فقط برای pocket
+  هستند (موتورهای بدون مرحلهٔ فونم این endpointها را نمی‌پذیرند).
 - صداهای بارگذاری‌شده در `uploads/voices/` ذخیره می‌شوند (در گیت نیستند).
 
 ## نکات مهم و رفع مشکل
 
+- **خطای `NOT_FOUND: ...tokenizer_ph.model` یا `ModuleNotFoundError: No module named 'normalize_fa'`**:
+  پکیج ONNXِ دانلودشده قدیمی است و آن دو فایل را ندارد؛ دستور دانلود مرحلهٔ ۲ را دوباره
+  اجرا کنید (فقط فایل‌های تازه دانلود می‌شوند).
+
 - **صدای مرجع**: حتماً ≤ ۵ ثانیه باشد؛ طولانی‌تر باعث می‌شود مدل جملهٔ خودش را ادامه
   دهد به جای متن شما. در دمو و موتور ONNX برش خودکار انجام می‌شود. صدایی که هجای
   اولش بسیار بلندتر از بقیه است نیز بهطور خودکار اصلاح می‌شود (در غیر این صورت مدل
-  آن شروع را روی کلمهٔ اول هر بخش بازتولید می‌کند).
+  آن شروع را روی کلمهٔ اول هر بخش بازتولید می‌کند). این اصلاح برای همهٔ صداها کافی
+  نیست؛ اگر با یک صدای مرجع خروجی بی‌ربط به متن شد، صدای مرجع را عوض کنید.
 - **تکرار یا خروجی معیوب**: موتور ONNX هر بخش را تا ۳ بار تولید می‌کند و بهترین را
   برمی‌گزیند (سکوت، انفجار-سکوت، کلمات افتاده، طول غیرعادی، سکوت میان‌جمله). اگر باز
   هم مشکل بود، دوباره اجرا کنید — تصادفی است. برای بازتولید دقیق `--seed 42` بدهید.
@@ -389,7 +448,10 @@ curl -X POST localhost:8000/api/tts-phonemes \
 | G2P فارسی→فونم | [`mehdi-hf/Homo-GE2PE-Persian-HF`](https://huggingface.co/mehdi-hf/Homo-GE2PE-Persian-HF) | بازبسته‌بندی از [`MahtaFetrat/Homo-GE2PE-Persian`](https://huggingface.co/MahtaFetrat/Homo-GE2PE-Persian) نوشتهٔ **Elnaz Rahmati** و همکاران | MIT © 2025 Elnaz Rahmati |
 | کتابخانه و معماری پایه | [`pocket-tts`](https://pypi.org/project/pocket-tts/) نسخهٔ ۳.۱.۰ | [Kyutai](https://kyutai.org) | MIT |
 
-**هشدار مجوز — استفادهٔ تجاری ممنوع:** مدل TTS با مجوز **CC-BY-NC-4.0** منتشر شده است (محدودیتی که از دادهٔ آموزش به ارث رسیده) و استفادهٔ تجاری از خروجی آن مجاز نیست. برای استفادهٔ تجاری باید از سازنده مجوز بگیرید یا سراغ مدل دیگری بروید.
+**هشدارهای مجوز:**
+
+- مدل pocket با مجوز **CC-BY-NC-4.0** منتشر شده است (محدودیتی که از دادهٔ آموزش
+  به ارث رسیده) و استفادهٔ تجاری از خروجی آن مجاز نیست.
 
 **دربارهٔ G2P:** آنچه در `mehdi-hf/Homo-GE2PE-Persian-HF` قرار دارد مدل جدیدی نیست؛ وزن‌ها بایت‌به‌بایت همان `MahtaFetrat/Homo-GE2PE-Persian` هستند و تغییر فقط در بسته‌بندی است (فرمت `from_pretrained` بدون وابستگی به Parsivar). همهٔ اعتبار مدل به نویسندگان اصلی می‌رسد.
 
