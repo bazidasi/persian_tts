@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/logo.png" width="128" alt="لوگوی پارسی‌گو">
+<img src="web/logo.png" width="128" alt="لوگوی ترنم">
 
 <h1 align="center">پارسی‌گو (تبدیل متن فارسی به گفتار)</h1>
 

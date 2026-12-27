@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ترنم — استودیوی گفتار فارسی</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/logo.png">
 <style>
 @font-face{
   font-family:"Vazirmatn";
@@ -574,8 +576,8 @@ body{background:var(--bg);font-size:15px}
 body:before{display:none}
 .topbar{background:rgba(250,250,250,.85);border-bottom:0;backdrop-filter:blur(14px)}
 .header-inner{width:min(100%,1360px);min-height:72px;padding:12px 36px}
-.brand-mark{width:38px;height:38px;border-radius:11px;background:#111318;box-shadow:none}
-.brand-mark svg{stroke:#fff;width:21px;height:21px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:#000;box-shadow:none;overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
 .brand-copy strong{font-size:21px;font-weight:900;letter-spacing:-.02em}
 .brand-copy small{display:none}
 .main-nav{margin-inline-start:auto;gap:26px}.header-spacer{display:none}
@@ -674,11 +676,7 @@ footer{color:var(--faint);font-size:12px;padding:10px 24px 34px}
 <header class="topbar">
   <div class="header-inner">
     <a class="brand" href="#studio" aria-label="ترنم، استودیوی گفتار">
-      <span class="brand-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 13.5h2l2-6 3 12 3-16 3 16 2-6h3"/>
-        </svg>
-      </span>
+      <span class="brand-mark"><img src="/logo.png" alt="" width="38" height="38"></span>
       <span class="brand-copy"><strong>ترنم</strong><small>TARANOM STUDIO</small></span>
     </a>
     <nav class="main-nav" aria-label="ناوبری اصلی">

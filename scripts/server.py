@@ -32,6 +32,8 @@ sys.path.insert(0, str(BASE / "scripts"))
 
 WEB = BASE / "web" / "index.html"
 HISTORY_WEB = BASE / "web" / "history.html"
+LOGO = BASE / "web" / "logo.png"
+FAVICON = BASE / "web" / "favicon.png"
 UPLOAD_DIR = BASE / "uploads" / "voices"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -179,6 +181,17 @@ class PhonemeTTSRequest(BaseModel):
 @app.get("/")
 def index():
     return FileResponse(WEB)
+
+
+@app.get("/logo.png")
+def logo():
+    return FileResponse(LOGO, media_type="image/png")
+
+
+@app.get("/favicon.png")
+@app.get("/favicon.ico")
+def favicon():
+    return FileResponse(FAVICON, media_type="image/png")
 
 
 @app.get("/history")

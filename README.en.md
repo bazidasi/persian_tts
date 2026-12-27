@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/logo.png" width="128" alt="ParSiGo logo">
+<img src="web/logo.png" width="128" alt="Taranom logo">
 
 <h1 align="center">ParSiGo (Persian Text-to-Speech)</h1>
 
