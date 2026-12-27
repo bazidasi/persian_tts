@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>پارسی‌گو — تاریخچه گفتار</title>
+<title>ترنم — تاریخچه گفتار</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/logo.png">
 <style>
 @font-face{
   font-family:"Vazirmatn";
@@ -19,8 +21,8 @@
   --text:#edeef2;
   --muted:#8f96a8;
   --faint:#5c6275;
-  --accent:#ff7a59;
-  --accent-2:#ffb454;
+  --accent:#111318;
+  --accent-2:#6b7280;
   --on-accent:#231303;
   --grad:linear-gradient(90deg,var(--accent),var(--accent-2));
   --radius:18px;
@@ -28,7 +30,7 @@
   --shadow:0 20px 60px rgba(0,0,0,.32);
   --surface-glass:rgba(20,24,36,.88);
   --border-soft:rgba(37,43,61,.78);
-  --border-strong:rgba(255,122,89,.5);
+  --border-strong:rgba(17,19,24,.5);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
@@ -36,8 +38,8 @@ body{
   overflow-x:hidden;
   color:var(--text);
   background:
-    radial-gradient(circle at 86% 4%,rgba(255,122,89,.1),transparent 28rem),
-    radial-gradient(circle at 8% 88%,rgba(255,180,84,.07),transparent 30rem),
+    radial-gradient(circle at 86% 4%,rgba(17,19,24,.1),transparent 28rem),
+    radial-gradient(circle at 8% 88%,rgba(107,114,128,.07),transparent 30rem),
     var(--bg);
   font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
   font-size:14px;
@@ -59,7 +61,7 @@ a{color:inherit;text-decoration:none}
 }
 .header-inner{display:flex;align-items:center;gap:14px;width:min(100%,1280px);min-height:70px;margin:0 auto;padding:10px 24px}
 .brand{display:flex;align-items:center;gap:10px;min-width:max-content}
-.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--grad);box-shadow:0 8px 24px rgba(255,122,89,.26)}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--grad);box-shadow:0 8px 24px rgba(17,19,24,.26)}
 .brand-mark svg{width:23px;height:23px;fill:none;stroke:var(--on-accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .brand-copy{display:flex;flex-direction:column;line-height:1.2}
 .brand-copy strong{font-size:16px;font-weight:800;letter-spacing:-.3px}
@@ -68,7 +70,7 @@ a{color:inherit;text-decoration:none}
 .nav-link{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 13px;border:1px solid transparent;border-radius:99px;color:var(--muted);background:transparent;font-size:12px;transition:color .18s,background .18s,border-color .18s}
 .nav-link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-link:hover{color:var(--text);background:rgba(26,31,46,.78)}
-.nav-link.active{color:var(--text);border-color:rgba(255,122,89,.24);background:rgba(255,122,89,.1);font-weight:700}
+.nav-link.active{color:var(--text);border-color:rgba(17,19,24,.24);background:rgba(17,19,24,.1);font-weight:700}
 .header-spacer{flex:1}
 .history-page{width:min(100%,1280px);margin:0 auto;padding:42px 24px 150px}
 .history-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--border-soft)}
@@ -78,12 +80,12 @@ a{color:inherit;text-decoration:none}
 .history-tools{display:flex;align-items:center;gap:10px;white-space:nowrap}
 .history-count{color:var(--faint);font-size:10.5px}
 .clear-button{padding:7px 12px;border:1px solid var(--border);border-radius:99px;color:var(--muted);background:var(--surface-2);font-size:10px;transition:color .18s,border-color .18s,background .18s}
-.clear-button:hover{color:var(--text);border-color:var(--border-strong);background:rgba(255,122,89,.08)}
+.clear-button:hover{color:var(--text);border-color:var(--border-strong);background:rgba(17,19,24,.08)}
 .clear-button[hidden]{display:none}
 .history-list{display:grid;gap:9px;margin-top:18px}
 .history-row{display:flex;align-items:center;gap:13px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-glass);box-shadow:0 0 24px rgba(0,0,0,.1);transition:border-color .18s,background .18s,transform .18s}
 .history-row:hover{border-color:var(--border-strong);background:var(--surface-2);transform:translateX(-2px)}
-.history-play{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:50%;color:var(--on-accent);background:var(--grad);box-shadow:0 6px 18px rgba(255,122,89,.25)}
+.history-play{display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:50%;color:var(--on-accent);background:var(--grad);box-shadow:0 6px 18px rgba(17,19,24,.25)}
 .history-play svg{width:16px;height:16px;fill:currentColor}
 .history-copy{min-width:0;flex:1}
 .history-copy strong{display:block;overflow:hidden;color:var(--text);font-size:13px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
@@ -91,19 +93,19 @@ a{color:inherit;text-decoration:none}
 .history-duration{color:var(--faint);font-size:10.5px;white-space:nowrap}
 .history-actions{display:flex;align-items:center;gap:6px}
 .icon-button{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--border);border-radius:10px;color:var(--muted);background:var(--surface-2);transition:color .18s,border-color .18s,background .18s}
-.icon-button:hover{color:var(--text);border-color:var(--border-strong);background:rgba(255,122,89,.08)}
-.icon-button.danger:hover{color:var(--accent-2);border-color:rgba(255,180,84,.4);background:rgba(255,180,84,.08)}
+.icon-button:hover{color:var(--text);border-color:var(--border-strong);background:rgba(17,19,24,.08)}
+.icon-button.danger:hover{color:var(--accent-2);border-color:rgba(107,114,128,.4);background:rgba(107,114,128,.08)}
 .icon-button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .empty-state{display:flex;align-items:center;justify-content:center;min-height:300px;margin-top:18px;border:1px dashed var(--border);border-radius:var(--radius);color:var(--faint);background:rgba(20,24,36,.42);text-align:center}
 .empty-state[hidden]{display:none}
-.empty-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 13px;border:1px solid rgba(255,180,84,.22);border-radius:17px;color:var(--accent-2);background:rgba(255,180,84,.07)}
+.empty-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 13px;border:1px solid rgba(107,114,128,.22);border-radius:17px;color:var(--accent-2);background:rgba(107,114,128,.07)}
 .empty-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .empty-state strong{display:block;color:var(--muted);font-size:13px}
 .empty-state p{margin-top:4px;font-size:10.5px}
 .empty-state a{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:7px 12px;border-radius:99px;color:var(--on-accent);background:var(--grad);font-size:10.5px;font-weight:700}
 .empty-state a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .history-page footer{padding:28px 0 0;color:var(--faint);font-size:10px;text-align:center}
-.player{position:fixed;inset-inline:0;bottom:0;z-index:40;visibility:hidden;border-top:1px solid rgba(255,122,89,.2);background:rgba(20,24,36,.96);box-shadow:0 -14px 40px rgba(0,0,0,.32);transform:translateY(110%);transition:transform .3s ease,visibility .3s}
+.player{position:fixed;inset-inline:0;bottom:0;z-index:40;visibility:hidden;border-top:1px solid rgba(17,19,24,.2);background:rgba(20,24,36,.96);box-shadow:0 -14px 40px rgba(0,0,0,.32);transform:translateY(110%);transition:transform .3s ease,visibility .3s}
 .player.show{visibility:visible;transform:translateY(0)}
 .player-inner{display:grid;grid-template-columns:minmax(180px,1fr) minmax(280px,500px) auto;align-items:center;gap:22px;width:min(100%,1280px);min-height:82px;margin:0 auto;padding:10px 24px}
 .player-info{display:flex;align-items:center;gap:10px;min-width:0}
@@ -113,16 +115,16 @@ a{color:inherit;text-decoration:none}
 .player-copy strong{display:block;overflow:hidden;font-size:11.5px;text-overflow:ellipsis;white-space:nowrap}
 .player-copy small{display:block;overflow:hidden;margin-top:2px;color:var(--muted);font-size:9.5px;text-overflow:ellipsis;white-space:nowrap}
 .player-main{display:flex;align-items:center;gap:11px;min-width:0}
-.play-button{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border-radius:50%;color:var(--on-accent);background:var(--grad);box-shadow:0 5px 16px rgba(255,122,89,.3)}
+.play-button{display:grid;place-items:center;width:36px;height:36px;flex-shrink:0;border-radius:50%;color:var(--on-accent);background:var(--grad);box-shadow:0 5px 16px rgba(17,19,24,.3)}
 .play-button svg{width:15px;height:15px;fill:currentColor}
 .seek{flex:1;min-width:80px;accent-color:var(--accent)}
 .time{min-width:72px;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
 .download{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--border);border-radius:99px;color:var(--muted);background:var(--surface-2);font-size:10px;transition:color .18s,border-color .18s,background .18s}
-.download:hover{color:var(--text);border-color:var(--border-strong);background:rgba(255,122,89,.08)}
+.download:hover{color:var(--text);border-color:var(--border-strong);background:rgba(17,19,24,.08)}
 .download svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .toast{position:fixed;right:50%;bottom:108px;z-index:80;display:none;max-width:calc(100vw - 32px);padding:9px 17px;border:1px solid var(--border);border-radius:99px;color:var(--text);background:var(--surface-2);box-shadow:var(--shadow);font-size:11px;transform:translateX(50%);white-space:nowrap}
 .toast.show{display:block;animation:rise .25s ease}
-.toast.error{border-color:rgba(255,122,89,.45);color:var(--accent-2)}
+.toast.error{border-color:rgba(17,19,24,.45);color:var(--accent-2)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:700px){
   .header-inner{flex-wrap:wrap;padding:10px 16px}
@@ -144,18 +146,71 @@ a{color:inherit;text-decoration:none}
   .download span{display:none}
   .toast{bottom:112px}
 }
+
+/* Taranom v3 — history matches studio: minimal strict B/W */
+:root{--bg:#fafafa;--surface:#fff;--surface-2:#f4f4f5;--border:#ececee;--text:#111318;--muted:#6b7280;--faint:#a8adb8;--accent:#111318;--accent-2:#111318;--on-accent:#fff;--grad:#111318;--radius:24px;--shadow:0 18px 50px rgba(17,19,24,.06);--surface-glass:#fff;--border-soft:#f0f0f2;--border-strong:#d4d4d8;--ease-out:cubic-bezier(.23,1,.32,1)}
+body{background:var(--bg);font-size:15px}
+::selection{background:#e4e4e7}:focus-visible{outline:2px solid #111318;outline-offset:3px}
+.topbar{background:rgba(250,250,250,.85);border-bottom:0;backdrop-filter:blur(14px)}
+.header-inner{width:min(100%,1360px);min-height:72px;padding:12px 36px}
+.brand-mark{width:38px;height:38px;border-radius:11px;background:#000;box-shadow:none;overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-copy strong{font-size:21px;font-weight:900}.brand-copy small{display:none}
+.main-nav{margin-inline-start:auto;gap:26px}.header-spacer{display:none}
+.nav-link{padding:6px 2px;border:0;border-radius:0;color:#3f4450;font-size:14px;background:transparent}
+.nav-link svg{display:none}.nav-link:hover{background:transparent;color:#000}
+.nav-link.active{color:#111318;background:transparent;border:0;font-weight:800}
+.history-page{width:min(100%,980px);padding:44px 24px 150px}
+.history-head{border-bottom:0;padding-bottom:8px}
+.history-kicker{display:none}
+.history-head h1{font-size:38px;font-weight:900;letter-spacing:-.02em}
+.history-head p{font-size:14px;color:var(--muted)}
+.history-count{font-size:13px;color:var(--faint)}
+.clear-button{border:1.5px solid #111318;background:transparent;color:#111318;font-weight:700;padding:8px 18px;font-size:12.5px;transition:background 160ms var(--ease-out),color 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.clear-button:hover{background:#111318;color:#fff}.clear-button:active{transform:scale(.97)}
+.history-list{gap:12px;margin-top:26px}
+.history-row{border:0;border-radius:20px;background:#fff;box-shadow:var(--shadow);padding:16px 18px;transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
+.history-row:hover{transform:translateY(-1px);box-shadow:0 22px 54px rgba(17,19,24,.09);background:#fff}
+.history-play{width:48px;height:48px;background:#111318;color:#fff;box-shadow:none;transition:transform 160ms var(--ease-out)}
+.history-play:hover{transform:scale(1.05)}.history-play:active{transform:scale(.94)}
+.history-copy strong{font-size:15px;font-weight:750}
+.history-copy small{font-size:12.5px}
+.history-duration{font-size:12.5px}
+.icon-button{width:38px;height:38px;border:0;border-radius:50%;background:#f4f4f5;color:#555b68;transition:background 160ms var(--ease-out),color 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.icon-button:hover{background:#111318;color:#fff}.icon-button.danger:hover{background:#111318;color:#fff}
+.icon-button:active{transform:scale(.94)}
+.empty-state{border:0;border-radius:28px;background:#fff;box-shadow:var(--shadow);min-height:340px;margin-top:26px}
+.empty-icon{border:0;background:#f4f4f5;color:#111318;border-radius:50%;width:64px;height:64px}
+.empty-state strong{color:#111318;font-size:17px;font-weight:850}
+.empty-state p{font-size:13.5px;color:var(--muted)}
+.empty-state a{background:#111318;color:#fff;padding:12px 24px;font-size:13.5px;font-weight:800;margin-top:20px;transition:transform 160ms var(--ease-out)}
+.empty-state a:active{transform:scale(.97)}
+.history-page footer{color:var(--faint);font-size:12px}
+.player{background:rgba(255,255,255,.97);border-top:1px solid var(--border);box-shadow:0 -14px 40px rgba(17,19,24,.08);transition:transform 320ms var(--ease-out),visibility 320ms;padding-bottom:env(safe-area-inset-bottom)}
+.player-avatar{background:#111318;color:#fff;border-radius:50%}
+.player-copy strong{font-size:13px}.player-copy small{font-size:11.5px}
+.play-button{width:42px;height:42px;background:#111318;color:#fff;box-shadow:none;transition:transform 160ms var(--ease-out)}
+.play-button:active{transform:scale(.94)}
+.seek{accent-color:#111318;height:3px}
+.time{font-size:12px;color:#555b68}
+.download{border:0;background:#f4f4f5;color:#3f4450;font-weight:700;padding:10px 16px}
+.download:hover{background:#111318;color:#fff}
+.toast{background:#111318;color:#fff;border:0;padding:12px 22px;font-size:13px;font-weight:650;box-shadow:0 16px 40px rgba(17,19,24,.28);white-space:normal;text-align:center}
+.toast.error{background:#fff;color:#111318;border:1.5px solid #111318}
+@media(max-width:700px){.header-inner{padding:10px 18px}.main-nav{gap:18px;width:auto;order:0;margin-inline-start:auto}.history-page{padding:28px 16px 150px}.history-head h1{font-size:30px}.toast{width:calc(100vw - 32px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="header-inner">
-    <a class="brand" href="/" aria-label="پارسی‌گو، استودیوی گفتار">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5h2l2-6 3 12 3-16 3 16 2-6h3"/></svg></span>
-      <span class="brand-copy"><strong>پارسی‌گو</strong><small>audio studio</small></span>
+    <a class="brand" href="/" aria-label="ترنم، استودیوی گفتار">
+      <span class="brand-mark"><img src="/logo.png" alt="" width="38" height="38"></span>
+      <span class="brand-copy"><strong>ترنم</strong><small>TARANOM STUDIO</small></span>
     </a>
     <nav class="main-nav" aria-label="ناوبری اصلی">
-      <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><span>استودیو</span></a>
-      <a class="nav-link active" href="/history" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6M8 17h4"/></svg><span>تاریخچه</span></a>
+      <a class="nav-link" href="/"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><span>خانه</span></a>
+      <a class="nav-link active" href="/history" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6M8 17h4"/></svg><span>کتابخانه صدا</span></a>
     </nav>
     <span class="header-spacer"></span>
   </div>
@@ -172,16 +227,16 @@ a{color:inherit;text-decoration:none}
   </section>
   <section class="history-list" id="list" aria-label="فهرست گفتارها"></section>
   <section class="empty-state" id="empty">
-    <div><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z"/><path d="M8 12h8M12 8v8"/></svg></div><strong>هنوز گفتاری ذخیره نشده</strong><p>اولین متن را در استودیو بنویسید تا خروجی اینجا نمایش داده شود.</p><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>رفتن به استودیو</a></div>
+    <div><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0Z"/><path d="M8 12h8M12 8v8"/></svg></div><strong>هنوز گفتاری ذخیره نشده</strong><p>اولین متن را در استودیو بنویسید تا خروجی اینجا نمایش داده شود.</p><a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>رفتن به خانه</a></div>
   </section>
-  <footer>پارسی‌گو · خروجی‌ها فقط تا زمان اجرای سرور در دسترس هستند</footer>
+  <footer>ترنم · خروجی‌ها فقط تا زمان اجرای سرور در دسترس هستند</footer>
 </main>
 
 <div class="player" id="player" aria-hidden="true" aria-label="پخش‌کننده گفتار">
   <div class="player-inner">
     <div class="player-info"><span class="player-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-6 3 12 3-16 3 16 2-6h3"/></svg></span><span class="player-copy"><strong id="playerTitle">پخش گفتار</strong><small id="playerMeta">آماده پخش</small></span></div>
     <div class="player-main"><button class="play-button" id="play" type="button" aria-label="پخش"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg id="pauseIcon" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button><input class="seek" id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="موقعیت پخش"><span class="time" id="time">۰:۰۰ / ۰:۰۰</span></div>
-    <a class="download" id="download" href="#" download="parsigo.wav"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 21h16"/></svg><span>دانلود WAV</span></a>
+    <a class="download" id="download" href="#" download="taranom.wav"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 21h16"/></svg><span>دانلود WAV</span></a>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -270,7 +325,7 @@ function render() {
     const download = document.createElement("a");
     download.className = "icon-button";
     download.href = "/api/audio/" + encodeURIComponent(item.id);
-    download.download = "parsigo.wav";
+    download.download = "taranom.wav";
     download.setAttribute("aria-label", "دانلود گفتار");
     download.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 21h16"/></svg>';
     const remove = document.createElement("button");

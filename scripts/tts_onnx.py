@@ -5,10 +5,10 @@
 # Persian text is auto-detected (Arabic-script codepoints) and phonemised
 # with the ONNX G2P (scripts/g2p_onnx.py); phoneme strings pass through.
 #
-# Package: model/onnx/ (see manifest.json)
+# Package: model/onnx/ (see manifest.json; also ships tokenizer_ph.model and normalize_fa.py)
 #
 # CLI:
-#   python scripts/tts_onnx.py "salAm hAle SomA Cetor ?ast" voices/male_hello.wav out.wav
+#   python scripts/tts_onnx.py "salAm hAle SomA Cetor ?ast" voices/male_news.wav out.wav
 import argparse
 import json
 import os
@@ -19,6 +19,8 @@ from pathlib import Path
 import numpy as np
 import onnxruntime as ort
 import sentencepiece as spm
+
+import ort_providers
 
 BASE = Path(__file__).resolve().parent.parent
 PKG = BASE / "model" / "onnx"
@@ -204,7 +206,7 @@ def plan_phrases(sentence: str, g2p, tokenizer=None) -> list[tuple[str, float]]:
         # is one text word but five G2P words (numbers expand); the raw
         # count wrongly vetoed such lead-ins.
         if tp not in cache:
-            from g2p_onnx import transliterate_text  # puts model/v2 on sys.path
+            from g2p_onnx import transliterate_text  # puts model/v2 (or the package) on sys.path
             from normalize_fa import normalize_for_model
             want = len(_letter_words(
                 normalize_for_model(transliterate_text(tp))
@@ -349,7 +351,13 @@ class OnnxTts:
         self.bos_voice = w["bos_before_voice"][0]  # [1, dim]
         self.emb_std, self.emb_mean = w["emb_std"], w["emb_mean"]
 
-        self.sp = spm.SentencePieceProcessor(model_file=str(BASE / "model" / "v2" / "tokenizer_ph.model"))
+        # phoneme tokenizer: the copy in model/v2 (the original model repo)
+        # wins so an existing setup keeps its exact behavior; otherwise the
+        # copy that ships inside the package
+        tok = BASE / "model" / "v2" / "tokenizer_ph.model"
+        if not tok.is_file():
+            tok = self.dir / "tokenizer_ph.model"
+        self.sp = spm.SentencePieceProcessor(model_file=str(tok))
         self.rng = np.random.default_rng(seed)
         # voice prompt KV caches, memoised by (path, mtime): encoding a
         # reference voice costs ~0.5 s and synthesis runs per SENTENCE —
@@ -363,10 +371,17 @@ class OnnxTts:
         # to avoid 4x oversubscription on an 8-core box
         opts.intra_op_num_threads = 2
         opts.inter_op_num_threads = 1
-        prov = ["CPUExecutionProvider"]
-        self.s_flow = ort.InferenceSession(str(self.dir / "flow_lm_step.onnx"), opts, providers=prov)
-        self.s_enc = ort.InferenceSession(str(self.dir / "mimi_encoder.onnx"), opts, providers=prov)
-        self.s_dec = ort.InferenceSession(str(self.dir / "mimi_decoder_step_kv.onnx"), opts, providers=prov)
+        self.prov = ort_providers.smart_providers(
+            self.dir / "flow_lm_step.onnx", opts,
+            {"sequence": np.zeros((1, 1, 32), np.float32),
+             "text_emb": np.zeros((1, 64, 1024), np.float32),
+             "offset": np.array(0, np.int64),
+             "noise": np.zeros((1, 32), np.float32),
+             "cache": np.zeros((6, 2, 384, 16, 64), np.float32)})
+        self.device_label = ort_providers.device_label(self.prov)
+        self.s_flow = ort.InferenceSession(str(self.dir / "flow_lm_step.onnx"), opts, providers=self.prov)
+        self.s_enc = ort.InferenceSession(str(self.dir / "mimi_encoder.onnx"), opts, providers=self.prov)
+        self.s_dec = ort.InferenceSession(str(self.dir / "mimi_decoder_step_kv.onnx"), opts, providers=self.prov)
 
         # decoder state layout: inputs s0..sN follow the export's dec_keys
         # order; npz keys carry "module.state_key" so we can find the caches.
@@ -1015,7 +1030,10 @@ def main():
     ap.add_argument("text", nargs="?", default="سلام، حال شما چطور است؟",
                     help="Persian text or phonemes")
     ap.add_argument("voice", nargs="?",
-                    default=str(BASE / "voices" / "male_hello.wav"),
+                    # male_hello is deliberately not the default: with that
+                    # prompt the model often replays the reference's own words
+                    # instead of the text (#3)
+                    default=str(BASE / "voices" / "male_news.wav"),
                     help="reference voice WAV")
     ap.add_argument("out", nargs="?",
                     default=str(BASE / "output" / "tts_onnx.wav"),
