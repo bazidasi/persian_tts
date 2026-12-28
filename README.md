@@ -10,6 +10,10 @@
 
 <img src="docs/taranom-studio.png" width="900" alt="رابط مینیمال سیاه‌وسفید ترنم — ادیتور متن و تنظیمات صدا">
 
+## قبل و بعد رابط کاربری
+
+![Taranom UI before and after](docs/taranom-before-after.png)
+
 </div>
 
 تبدیل متن فارسی به گفتار با **کلونینگ صدا**، کاملاً آفلاین روی **CPU** — بدون GPU، بدون

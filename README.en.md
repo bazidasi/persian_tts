@@ -10,6 +10,10 @@
 
 <img src="docs/taranom-studio.png" width="900" alt="Taranom minimal black-and-white UI — text editor and voice settings">
 
+## UI before / after
+
+![Taranom UI before and after](docs/taranom-before-after.png)
+
 </div>
 
 Persian text-to-speech with **voice cloning**, fully offline on **CPU** — no GPU, no internet connection at runtime. It takes Persian text directly, performs phonemisation and synthesis itself, and outputs WAV at a 24 kHz sample rate. Optional torch-free GPU execution is supported too — see the [GPU section](#gpu-execution-optional--still-torch-free).
